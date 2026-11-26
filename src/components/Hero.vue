@@ -9,6 +9,7 @@ enum Platform {
   Windows = 'windows',
   Android = 'android',
   iOS = 'ios',
+  Mac = 'macos',
   HarmonyOS = 'harmonyos',
   Linux = 'linux',
   Other = 'other',
@@ -20,6 +21,7 @@ const userPlatform = computed<Platform>(() => {
   if (/Windows/i.test(ua)) return Platform.Windows
   if (/Android/i.test(ua)) return Platform.Android
   if (/iPhone|iPad|iPod/i.test(ua)) return Platform.iOS
+  if (/Macintosh|Mac OS X/i.test(ua)) return Platform.Mac
   if (/HarmonyOS/i.test(ua)) return Platform.HarmonyOS
   if (/Linux/i.test(ua)) return Platform.Linux
   return Platform.Other
@@ -46,6 +48,12 @@ const primaryHeroCta = computed(() => {
         label: '前往 App Store 下载',
         external: true,
       }
+    case Platform.Mac:
+      return {
+        href: '#platform-macos',
+        icon: 'apple',
+        label: '下载 macOS 版',
+      }
     case Platform.HarmonyOS:
       return {
         href: '#platform-harmonyos',
@@ -71,7 +79,8 @@ const platformShortcuts = [
   { id: 'android', name: 'Android', icon: 'android', target: '#platform-android' },
   { id: 'windows', name: 'Windows', icon: 'windows', target: '#platform-windows' },
   { id: 'ios', name: 'App Store', icon: 'apple', target: '#platform-ios' },
-  { id: 'harmonyos', name: '鸿蒙', icon: 'harmonyos', target: '#platform-harmonyos', badge: '适配中' },
+  { id: 'macos', name: 'macOS', icon: 'apple', target: '#platform-macos' },
+  { id: 'harmonyos', name: '鸿蒙', icon: 'harmonyos', target: '#platform-harmonyos', badge: '邀测中' },
   { id: 'linux', name: 'Linux', icon: 'linux', target: '#platform-linux' },
 ]
 </script>

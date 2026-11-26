@@ -10,10 +10,10 @@
 ## 本地开发
 
 ```bash
-npm install
-npm run dev     # http://localhost:5173/Bugaoshan-Web/
-npm run build   # 产物输出到 dist/
-npm run preview # http://localhost:4173/Bugaoshan-Web/
+pnpm install
+pnpm dev     # http://localhost:5173/
+pnpm build   # 产物输出到 dist/
+pnpm preview # http://localhost:4173/
 ```
 
 ## 部署
@@ -21,10 +21,10 @@ npm run preview # http://localhost:4173/Bugaoshan-Web/
 推送至 `main` 分支后，[GitHub Actions](.github/workflows/deploy.yml) 会自动构建并部署到 GitHub Pages：
 
 ```text
-https://the-brotherhood-of-scu.github.io/Bugaoshan-Web/
+https://bugaoshan.scubro.dev/
 ```
 
-部署前需要在仓库 **Settings → Pages → Source** 中选择 “GitHub Actions”。
+仓库的 GitHub Pages 项目地址会 301 跳转到该自定义域名。部署前需要在仓库 **Settings → Pages → Source** 中选择 “GitHub Actions”，并配置好自定义域名。
 
 ## 免责声明
 

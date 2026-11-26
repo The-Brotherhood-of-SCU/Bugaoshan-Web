@@ -5,7 +5,7 @@ import Icon from './ui/Icon.vue'
 </script>
 
 <template>
-  <Section id="features" eyebrow="02 / Field Index" title="校园生活，重新编目" description="四类常用服务，清晰集中。" tint>
+  <Section id="features" eyebrow="02 / Field Index" title="校园生活，重新编目" description="学业、查询、生活与个性化，清晰集中。" tint>
     <div class="feature-index">
       <article v-for="(feature, index) in features" :key="feature.id" class="feature-entry">
         <span class="display-serif text-3xl leading-none text-[var(--wine)]">{{ String(index + 1).padStart(2, '0') }}</span>

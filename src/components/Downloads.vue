@@ -163,12 +163,13 @@ onMounted(async () => {
           </div>
 
           <p class="mt-5 text-sm leading-7 text-[var(--muted)]">
-            支持 Android 8.0 及以上版本。内置全天课表桌面小组件、倒计时与校园网无感认证。
+            支持 Android 8.0 及以上版本。内置全天课表桌面小组件、倒计时与校园网无感认证；也可从 F-Droid 安装。
           </p>
 
           <div class="mt-4 flex flex-wrap gap-2">
             <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">ARM64-v8a</span>
             <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">通用 APK</span>
+            <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">F-Droid</span>
             <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">桌面小组件</span>
           </div>
         </div>
@@ -198,6 +199,14 @@ onMounted(async () => {
             >
               更多版本 <Icon name="arrowDown" :size="14" />
             </button>
+            <a
+              :href="SITE.fDroid"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-editorial inline-flex min-h-11 items-center gap-1.5 border border-[var(--line)] px-3 text-xs font-bold text-[var(--muted)] transition-colors hover:bg-[var(--paper-deep)] hover:text-[var(--wine)]"
+            >
+              经 F-Droid 安装 <Icon name="external" :size="13" />
+            </a>
           </div>
 
           <div v-if="apkQrDataUrl" class="hidden sm:flex flex-col items-center gap-1.5">
@@ -294,6 +303,12 @@ onMounted(async () => {
             <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">灵动岛 / 实时活动</span>
             <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">支持 iOS 16.1+</span>
           </div>
+
+          <p class="mt-3 text-xs leading-6 text-[var(--faint)]">
+            无法使用 App Store 时，可通过
+            <a :href="SITE.sidestore" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--wine)] underline decoration-[var(--line-strong)] underline-offset-2">AltStore / SideStore</a>
+            侧载安装。
+          </p>
         </div>
 
         <div class="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-dashed border-[var(--line)] pt-6">
@@ -324,7 +339,59 @@ onMounted(async () => {
         </div>
       </article>
 
-      <!-- 4. HarmonyOS 卡片 -->
+      <!-- 4. macOS 卡片 -->
+      <article
+        id="platform-macos"
+        class="editorial-card scroll-mt-24 p-6 sm:p-8 flex flex-col justify-between"
+      >
+        <div>
+          <div class="flex items-start justify-between gap-4 border-b border-dashed border-[var(--line)] pb-5">
+            <div class="flex items-center gap-3.5">
+              <span class="grid h-12 w-12 place-items-center border border-[var(--line)] bg-[var(--paper)] text-[var(--wine)]">
+                <Icon name="apple" :size="26" />
+              </span>
+              <div>
+                <h3 class="display-serif text-3xl text-[var(--ink)] sm:text-4xl">macOS</h3>
+                <p class="editorial-label mt-1 text-[var(--faint)]">苹果桌面客户端 · App Store / DMG</p>
+              </div>
+            </div>
+            <Badge status="released" />
+          </div>
+
+          <p class="mt-5 text-sm leading-7 text-[var(--muted)]">
+            支持 macOS 13 及以上系统，Apple Silicon 与 Intel 通用；课表小组件需 macOS 14。除 App Store 外，另提供签名、公证的 DMG 安装包。
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">App Store 官方版</span>
+            <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">Apple Silicon + Intel</span>
+            <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">签名公证 DMG</span>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-dashed border-[var(--line)] pt-6">
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              :href="SITE.appStore"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-editorial inline-flex min-h-11 items-center gap-2 border border-[var(--wine)] bg-[var(--wine)] px-5 text-sm font-bold text-[#fffaf2] transition-colors hover:bg-[var(--wine-deep)]"
+            >
+              <Icon name="apple" :size="16" /> App Store 下载
+            </a>
+            <a
+              :href="SITE.macosReleases"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-editorial inline-flex min-h-11 items-center gap-2 border border-[var(--line-strong)] px-4 text-sm font-bold text-[var(--wine)] transition-colors hover:bg-[var(--paper-deep)]"
+            >
+              <Icon name="download" :size="16" /> 下载 DMG
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. HarmonyOS 卡片 -->
       <article
         id="platform-harmonyos"
         class="editorial-card scroll-mt-24 p-6 sm:p-8 flex flex-col justify-between"
@@ -337,20 +404,20 @@ onMounted(async () => {
               </span>
               <div>
                 <h3 class="display-serif text-3xl text-[var(--ink)] sm:text-4xl">HarmonyOS</h3>
-                <p class="editorial-label mt-1 text-[var(--faint)]">鸿蒙客户端 · NEXT 适配中</p>
+                <p class="editorial-label mt-1 text-[var(--faint)]">鸿蒙客户端 · NEXT 邀测中</p>
               </div>
             </div>
-            <Badge status="adapting" />
+            <Badge status="beta" />
           </div>
 
           <p class="mt-5 text-sm leading-7 text-[var(--muted)]">
-            正在面向 HarmonyOS NEXT 纯血鸿蒙进行底层与组件适配。欢迎加入官方群了解技术进展、参与尝鲜体验。
+            正在面向 HarmonyOS NEXT 纯血鸿蒙进行底层与组件适配，目前处于邀测阶段。可通过 AppGallery 应用测试参与，或加入官方群了解进展。
           </p>
 
           <div class="mt-4 flex flex-wrap gap-2">
             <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">HarmonyOS NEXT</span>
-            <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">纯血鸿蒙</span>
-            <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">内测群同步</span>
+            <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">AppGallery 邀测</span>
+            <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">功能同步中</span>
           </div>
         </div>
 
@@ -369,6 +436,14 @@ onMounted(async () => {
               <Icon :name="copiedNumber === SITE.groupNumber ? 'check' : 'copy'" :size="16" />
               <span>{{ copiedNumber === SITE.groupNumber ? '群号已复制' : '复制 QQ 群号' }}</span>
             </button>
+            <a
+              :href="SITE.harmonyTest"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-editorial inline-flex min-h-11 items-center gap-2 border border-[var(--wine)] bg-[var(--wine)] px-4 text-sm font-bold text-[#fffaf2] transition-colors hover:bg-[var(--wine-deep)]"
+            >
+              <Icon name="external" :size="15" /> AppGallery 应用测试
+            </a>
           </div>
 
           <div v-if="groupQrDataUrl" class="hidden sm:flex flex-col items-center gap-1.5">
@@ -378,53 +453,53 @@ onMounted(async () => {
         </div>
       </article>
 
-      <!-- 5. Linux 卡片 -->
+      <!-- 6. Linux 卡片 -->
       <article
         id="platform-linux"
-        class="editorial-card scroll-mt-24 p-6 sm:p-8 lg:col-span-2 flex flex-col justify-between"
+        class="editorial-card scroll-mt-24 p-6 sm:p-8 flex flex-col justify-between"
       >
-        <div class="grid gap-6 md:grid-cols-12 md:items-center">
-          <div class="md:col-span-8">
-            <div class="flex items-start justify-between gap-4 border-b border-dashed border-[var(--line)] pb-5">
-              <div class="flex items-center gap-3.5">
-                <span class="grid h-12 w-12 place-items-center border border-[var(--line)] bg-[var(--paper)] text-[var(--wine)]">
-                  <Icon name="linux" :size="26" />
-                </span>
-                <div>
-                  <h3 class="display-serif text-3xl text-[var(--ink)] sm:text-4xl">Linux</h3>
-                  <p class="editorial-label mt-1 text-[var(--faint)]">桌面客户端 · 开源 Releases</p>
-                </div>
+        <div>
+          <div class="flex items-start justify-between gap-4 border-b border-dashed border-[var(--line)] pb-5">
+            <div class="flex items-center gap-3.5">
+              <span class="grid h-12 w-12 place-items-center border border-[var(--line)] bg-[var(--paper)] text-[var(--wine)]">
+                <Icon name="linux" :size="26" />
+              </span>
+              <div>
+                <h3 class="display-serif text-3xl text-[var(--ink)] sm:text-4xl">Linux</h3>
+                <p class="editorial-label mt-1 text-[var(--faint)]">桌面客户端 · x64 归档包</p>
               </div>
-              <Badge status="released" />
             </div>
-
-            <p class="mt-5 text-sm leading-7 text-[var(--muted)]">
-              支持主流 Linux 桌面发行版（Ubuntu / Arch / Debian / Fedora 等）。可通过 GitHub Releases 获取发布包或自行编译构建。
-            </p>
-
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">x64 架构</span>
-              <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">GitHub Releases</span>
-              <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">源码开放</span>
-            </div>
+            <Badge status="released" />
           </div>
 
-          <div class="md:col-span-4 flex flex-col sm:flex-row md:flex-col gap-3 justify-center items-start md:items-end">
+          <p class="mt-5 text-sm leading-7 text-[var(--muted)]">
+            支持主流 Linux 桌面发行版（Ubuntu / Debian / Fedora / Arch 等），提供 x64 归档包，也可按文档从源码构建。应用不内嵌网页视图，网页类功能交由系统浏览器打开。
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">x64 架构</span>
+            <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">linux_x64.tar.gz</span>
+            <span class="editorial-label border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[0.68rem] text-[var(--faint)]">源码开放</span>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-dashed border-[var(--line)] pt-6">
+          <div class="flex flex-wrap items-center gap-3">
             <a
               :href="linuxUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="focus-editorial inline-flex min-h-11 w-full sm:w-auto md:w-full items-center justify-center gap-2 border border-[var(--wine)] bg-[var(--wine)] px-5 text-sm font-bold text-[#fffaf2] transition-colors hover:bg-[var(--wine-deep)]"
+              class="focus-editorial inline-flex min-h-11 items-center gap-2 border border-[var(--wine)] bg-[var(--wine)] px-5 text-sm font-bold text-[#fffaf2] transition-colors hover:bg-[var(--wine-deep)]"
             >
               <Icon name="download" :size="16" /> 下载 Linux 版
             </a>
             <a
-              :href="SITE.releases"
+              :href="SITE.docs + 'manual/linux-deployment.html'"
               target="_blank"
               rel="noopener noreferrer"
-              class="focus-editorial inline-flex min-h-11 w-full sm:w-auto md:w-full items-center justify-center gap-2 border border-[var(--line-strong)] px-4 text-sm font-bold text-[var(--wine)] transition-colors hover:bg-[var(--paper-deep)]"
+              class="focus-editorial inline-flex min-h-11 items-center gap-2 border border-[var(--line-strong)] px-4 text-sm font-bold text-[var(--wine)] transition-colors hover:bg-[var(--paper-deep)]"
             >
-              <Icon name="external" :size="16" /> 前往 Releases 页面
+              <Icon name="book" :size="16" /> 部署指南
             </a>
           </div>
         </div>
@@ -440,7 +515,7 @@ onMounted(async () => {
         <div>
           <p class="editorial-label text-[var(--faint)]">Latest Release / 最新版本</p>
           <p class="display-serif mt-0.5 text-xl font-bold text-[var(--ink)]">
-            {{ latestRelease ? latestRelease.tag_name : 'v2.5.3' }}
+            {{ latestRelease ? latestRelease.tag_name : 'v2.6.0' }}
             <span v-if="latestRelease" class="font-sans text-xs font-normal text-[var(--muted)] ml-2">({{ formatDate(latestRelease.published_at) }})</span>
           </p>
         </div>
