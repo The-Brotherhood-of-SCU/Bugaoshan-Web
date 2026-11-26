@@ -14,6 +14,8 @@ const { copiedText: copiedNumber, copyText: copyNumber } = useCopyFeedback()
 
 // 最新 release
 const latestRelease = ref<Release | null>(null)
+// 版本信息的三态：加载中 / 已就绪 / 取数失败（官方接口被限流或本机被劫持时都会失败）
+const releaseState = ref<'loading' | 'ready' | 'failed'>('loading')
 const apkQrDataUrl = ref<string | null>(null)
 const appStoreQrDataUrl = ref<string | null>(null)
 const groupQrDataUrl = ref<string | null>(null)
@@ -121,21 +123,32 @@ function formatSize(bytes: number) {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`
 }
 
-onMounted(async () => {
-  groupQrDataUrl.value = await QRCode.toDataURL(SITE.groupUrl, qrOptions)
-  appStoreQrDataUrl.value = await QRCode.toDataURL(SITE.appStore, qrOptions)
-
-  let qrTarget: string = SITE.releases
+/** 取最新版本信息并刷新下载二维码；失败时保留「前往 Releases」的可用路径 */
+async function loadRelease() {
+  releaseState.value = 'loading'
   const data = await fetchLatestRelease(SITE.repoName)
   if (data) {
     latestRelease.value = data
+    releaseState.value = 'ready'
+  } else {
+    latestRelease.value = null
+    releaseState.value = 'failed'
+  }
+
+  let qrTarget: string = SITE.releases
+  if (data) {
     const apk =
       data.assets.find((a) => a.name.endsWith('_arm64-v8a.apk')) ??
       data.assets.find((a) => a.name.endsWith('.apk'))
     if (apk) qrTarget = apk.browser_download_url
   }
-
   apkQrDataUrl.value = await QRCode.toDataURL(qrTarget, qrOptions)
+}
+
+onMounted(async () => {
+  groupQrDataUrl.value = await QRCode.toDataURL(SITE.groupUrl, qrOptions)
+  appStoreQrDataUrl.value = await QRCode.toDataURL(SITE.appStore, qrOptions)
+  await loadRelease()
 })
 </script>
 
@@ -517,6 +530,7 @@ onMounted(async () => {
           <p class="display-serif mt-0.5 text-xl font-bold text-[var(--ink)]">
             {{ latestRelease ? latestRelease.tag_name : 'v2.6.0' }}
             <span v-if="latestRelease" class="font-sans text-xs font-normal text-[var(--muted)] ml-2">({{ formatDate(latestRelease.published_at) }})</span>
+            <span v-else-if="releaseState === 'failed'" class="font-sans text-xs font-normal text-[var(--muted)] ml-2">（未能校验，以 Releases 为准）</span>
           </p>
         </div>
       </div>
@@ -561,9 +575,33 @@ onMounted(async () => {
           </button>
         </header>
 
-        <p v-if="!latestRelease" class="flex flex-1 items-center justify-center py-16 text-center text-sm text-[var(--muted)]">
-          版本信息加载失败，请前往 GitHub Releases 查看。
+        <p v-if="releaseState === 'loading'" class="flex flex-1 items-center justify-center py-16 text-center text-sm text-[var(--muted)]">
+          正在获取最新版本信息…
         </p>
+
+        <div v-else-if="releaseState === 'failed'" class="flex flex-1 flex-col items-center justify-center gap-5 py-14 text-center">
+          <p class="max-w-lg text-sm leading-7 text-[var(--muted)]">
+            暂时获取不到版本信息。常见原因是 GitHub 接口被限流，或本机把 <code class="font-mono text-xs text-[var(--ink)]">api.github.com</code> 指向了本地地址。
+            各平台的下载按钮仍然可用，也可以直接前往 Releases 页面挑选安装包。
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a
+              :href="SITE.releases"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-editorial inline-flex min-h-11 items-center gap-2 border border-[var(--wine)] bg-[var(--wine)] px-5 text-sm font-bold text-[#fffaf2] transition-colors hover:bg-[var(--wine-deep)]"
+            >
+              <Icon name="external" :size="16" /> 前往 GitHub Releases
+            </a>
+            <button
+              type="button"
+              class="focus-editorial inline-flex min-h-11 items-center gap-2 border border-[var(--line-strong)] px-4 text-sm font-bold text-[var(--wine)] transition-colors hover:bg-[var(--paper-deep)]"
+              @click="loadRelease"
+            >
+              <Icon name="sparkles" :size="16" /> 重试
+            </button>
+          </div>
+        </div>
 
         <template v-if="latestRelease">
           <!-- 安装包清单 -->
